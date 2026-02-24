@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NEXUS Marketing OS</title>
+
+<!-- Font: Inter (hard-tech but quiet) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg0:#0B0F1A;
+  --bg1:#111422;
+
+  --violet:#7A5CFF;
+  --violet2:#9F8CFF;
+
+  --text:#D9E1F2;
+  --muted:rgba(217,225,242,.75);
+
+  --line:rgba(159,140,255,.28);     /* slightly softer line */
+  --glow:rgba(122,92,255,.42);      /* slightly softer glow */
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+
+body{
+  margin:0;
+  color:var(--text);
+  font-family: "Inter","Noto Sans JP",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(1200px 800px at 50% 35%, rgba(122,92,255,.07), transparent 60%),
+    linear-gradient(180deg,var(--bg1),var(--bg0));
+  overflow-x:hidden;
+}
+
+/* Stars: fewer + slower drift (80s -> 120s) */
+.stars{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.35;
+  background-image:
+    radial-gradient(1px 1px at 22% 28%, rgba(255,255,255,.26) 50%, transparent 51%),
+    radial-gradient(1px 1px at 55% 18%, rgba(255,255,255,.20) 50%, transparent 51%),
+    radial-gradient(1px 1px at 82% 62%, rgba(255,255,255,.18) 50%, transparent 51%);
+  background-size:100% 200%;
+  animation: drift 120s linear infinite;
+}
+
+@keyframes drift{
+  0%{ transform:translateY(0); }
+  100%{ transform:translateY(-200px); }
+}
+
+.wrapper{
+  min-height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:60px 20px;
+}
+
+.container{
+  width:min(900px,100%);
+  text-align:center;
+}
+
+/* Hero spacing hardened (more air) */
+.hero{
+  padding:140px 20px 90px;
+}
+
+.hero h1{
+  font-weight:600;                  /* a touch heavier */
+  font-size:clamp(28px,4vw,42px);
+  letter-spacing:.08em;
+  margin:0 0 22px;
+}
+
+.hero .sub{
+  margin:0 auto;
+  max-width:720px;
+  color:var(--muted);
+  line-height:1.9;
+  font-weight:400;
+  font-size:clamp(14px,1.7vw,16px);
+  letter-spacing:.02em;
+}
+
+.core{
+  margin:0 auto;
+  padding:48px 20px 42px;          /* slightly more air */
+  width:min(520px,100%);
+  border-radius:18px;
+  border:1px solid rgba(159,140,255,.18);
+  background:rgba(17,20,34,.32);
+  box-shadow:0 0 28px rgba(122,92,255,.18);
+}
+
+.flow{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:16px;
+}
+
+.node{
+  padding:12px 22px;
+  border-radius:14px;
+  border:1px solid rgba(159,140,255,.20);
+  background:rgba(20,24,40,.38);
+  font-size:14px;
+  letter-spacing:.06em;
+  font-weight:500;
+  min-width:240px;
+}
+
+.arrow{
+  width:2px;
+  height:18px;
+  background:var(--line);
+  box-shadow:0 0 10px var(--glow);
+}
+
+/* Decision: slightly stronger gravity, no pulse */
+.decision{
+  border-color:rgba(122,92,255,.55);
+  box-shadow:0 0 22px rgba(122,92,255,.42);
+}
+
+.footer{
+  margin-top:70px;
+  font-size:12px;
+  color:rgba(217,225,242,.52);
+  letter-spacing:.06em;
+}
+</style>
+</head>
+
+<body>
+  <div class="stars"></div>
+
+  <div class="wrapper">
+    <div class="container">
+
+      <section class="hero">
+        <h1>私たちは、需要の構造を設計する。</h1>
+        <p class="sub">構造は、輪郭として現れる。</p>
+      </section>
+
+      <section class="core" aria-label="Core Flow">
+        <div class="flow">
+          <div class="node">Idea</div>
+          <div class="arrow"></div>
+          <div class="node">LP Deployment</div>
+          <div class="arrow"></div>
+          <div class="node">Market Reaction</div>
+          <div class="arrow"></div>
+          <div class="node">Log</div>
+          <div class="arrow"></div>
+          <div class="node decision">Decision</div>
+          <div class="arrow"></div>
+          <div class="node">Update</div>
+        </div>
+      </section>
+
+      <div class="footer">生成ではなく、市場を握る。</div>
+
+    </div>
+  </div>
+</body>
+</html>
